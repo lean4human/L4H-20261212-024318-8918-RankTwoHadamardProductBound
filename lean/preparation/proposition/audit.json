@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size zero component is unused. At positive sizes the norm laws cover the zero matrix and scalar zero as usual.",
+      "clause": "norm-axioms",
+      "conclusion": "The implication in the target makes the uniform comparison an obligation for each family satisfying those laws.",
+      "definitions": "The norm is real valued, nonnegative, zero exactly on the zero matrix, subadditive, and homogeneous with the complex modulus.",
+      "dependencies": "Matrix addition and complex scalar multiplication are the ordinary Mathlib operations on square complex matrices.",
+      "hypotheses": "All four norm laws are part of the hypothesis on the family, together with the separate unitary invariance and normalization laws.",
+      "nonvacuity": "The ordinary Frobenius norm supplies a norm in every positive size and meets the other family hypotheses as well.",
+      "quantifiers": "Every positive size has its own norm function. The axioms quantify over all matrices of that size and all complex scalars.",
+      "scope_and_credit": "Page one uses complex square matrices and unitarily invariant norms. Page two specifies availability across all sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is an eligible factor on either side, so the same law also gives invariance under each single action.",
+      "clause": "unitary-invariance",
+      "conclusion": "Multiplication on the left and on the right by unitary matrices preserves the norm of the input matrix.",
+      "definitions": "For finite square complex matrices a conjugate transpose times the matrix equaling the identity characterizes unitarity.",
+      "dependencies": "The definition uses Mathlib conjugate transpose, matrix multiplication and the identity on the same finite index type.",
+      "hypotheses": "Both auxiliary matrix factors must be unitary. The matrix whose norm is taken has arbitrary rank.",
+      "nonvacuity": "Identity matrices are unitary at every size and the spectral and Frobenius norm families satisfy the full two-sided invariance.",
+      "quantifiers": "For every positive size the law quantifies independently over the two unitary factors and over every input matrix.",
+      "scope_and_credit": "This is the unitary invariance of the norm in the introduction. In the first bound the matrix used for the comparison ranges over all invertible matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zero matrix both norms give zero by their definitions. The calibration premise also applies at size one for nonzero matrices.",
+      "clause": "rank-one-normalization",
+      "conclusion": "The family norm assigns the same value as the spectral norm on every rank-one input matrix.",
+      "definitions": "The custom spectral norm is the induced Euclidean operator norm, and matrix rank is computed over the complex field.",
+      "dependencies": "The clause uses Mathlib rank and the local real-valued spectral norm on square complex matrices.",
+      "hypotheses": "Rank one is the premise of this norm calibration. The rank-two hypothesis later applies to the matrix in the comparison.",
+      "nonvacuity": "A single nonzero diagonal entry gives a rank-one square matrix in every positive size. The Frobenius family agrees there because a rank-one matrix has one nonzero singular value.",
+      "quantifiers": "At each positive size the axiom ranges over every complex square matrix and requires agreement at rank exactly one.",
+      "scope_and_credit": "The calibration is stated in the introduction on page one. The rank of the matrix in the open question is specified on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The image of the zero vector has length zero. Finite dimension bounds all the image lengths, including for the zero matrix.",
+      "clause": "spectral-norm",
+      "conclusion": "The supremum is the induced operator norm, used both for rank-one norm calibration and for the inverse in the bound.",
+      "definitions": "The real square root of the sum of squared complex moduli gives Euclidean length, and the inner sum is the corresponding row of the matrix applied to the vector.",
+      "dependencies": "The definition uses finite sums, the complex absolute value, the real square root and real supremum from Mathlib.",
+      "hypotheses": "The constraint on the sum of squared input lengths describes the closed unit ball. The norm itself accepts every square complex matrix.",
+      "nonvacuity": "The set contains the length of the image of the zero vector, so the real supremum is taken over a nonempty bounded set.",
+      "quantifiers": "For each size and each matrix the supremum ranges over lengths of images of all complex vectors in the closed Euclidean unit ball.",
+      "scope_and_credit": "The introduction names the spectral norm and Section Three identifies it with the largest singular value, which equals the operator norm induced by Euclidean length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint of one is allowed. The component at size zero imposes no norm or comparison obligation.",
+      "clause": "uniform-constant",
+      "conclusion": "The same constant must work for every positive size and all eligible matrices for that family.",
+      "definitions": "The dependent function supplies a real-valued norm on each square complex matrix space indexed by a positive natural size.",
+      "dependencies": "The order of the independent and dependent quantifiers is visible in the target and does not depend on an upstream statement.",
+      "hypotheses": "The four norm laws, unitary invariance and rank-one calibration qualify the family. The existence statement includes the lower bound of one on the constant.",
+      "nonvacuity": "Eligible norm families exist, including the spectral and Frobenius families. A complex identity of size two meets the rank condition.",
+      "quantifiers": "The family is universally quantified first. A single real constant is then chosen before the size, the rank-two matrix, and the invertible comparison matrix.",
+      "scope_and_credit": "Page two gives the dependence on the norm and independence from matrix size and the given matrix. Page nine supplies the rank restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one has no rank-two matrix, and size zero is outside the domain. Rank zero and rank one inputs are outside the rank premise.",
+      "clause": "rank-two-domain",
+      "conclusion": "Each eligible rank-two matrix must admit the permutation minimum witness and the bound against every invertible comparison matrix.",
+      "definitions": "The index type has exactly the specified size and the rank is the usual matrix rank over the complex field.",
+      "dependencies": "The rank operation and the finite index type are supplied by Mathlib and correspond to the usual linear algebra definitions.",
+      "hypotheses": "Rank is required to equal two. The complex entries and the choice of a rank-two matrix have no further structural restrictions.",
+      "nonvacuity": "The identity matrix in size two has rank two, and adjoining zero rows and columns gives rank-two examples at every larger size.",
+      "quantifiers": "After the constant is chosen, every positive size and every square complex matrix of that size is considered.",
+      "scope_and_credit": "Section Five on page nine explicitly asks about rank exactly two as the sole condition on the given matrix, alongside two other bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An entry equal to zero contributes a zero product. The cost imposes no entrywise nonzero condition.",
+      "clause": "hadamard-product",
+      "conclusion": "Both the permutation cost and the comparison cost apply the family norm to the entrywise product with the given matrix.",
+      "definitions": "Each matrix entry sent to the norm is the product of the two complex entries in that same row and column.",
+      "dependencies": "Function notation constructs a Mathlib matrix by filling its entries using complex multiplication.",
+      "hypotheses": "The operands are square complex matrices on the same finite index type, so each entrywise product is defined.",
+      "nonvacuity": "The identity permutation yields a defined cost for every given matrix, including matrices with zero diagonal entries.",
+      "quantifiers": "For the fixed size and given matrix, the cost definition works on every matrix of the same size, including permutation matrices.",
+      "scope_and_credit": "The introduction on page one defines the Hadamard product entry by entry and the same product appears on both sides of the first bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties are allowed and any minimizer can witness the existential statement. The minimum may be zero.",
+      "clause": "permutation-minimum",
+      "conclusion": "The chosen permutation has cost no greater than any other permutation cost, so its value is the finite minimum in the source.",
+      "definitions": "Permutations of the finite index type parameterize all permutation matrices of the corresponding order over the complex field.",
+      "dependencies": "Mathlib supplies finite permutations and their matrix representations. The target states the minimum property directly using inequalities.",
+      "hypotheses": "Only the given matrix is required to have rank two. The feasible set for this minimum consists of all permutation matrices.",
+      "nonvacuity": "The permutation set is finite and contains the identity, hence the real-valued cost has a minimum.",
+      "quantifiers": "For each eligible given matrix one permutation is chosen, and its cost is compared against every permutation of the same size.",
+      "scope_and_credit": "Problem Two and the first conjectured bound on page two compare against the minimum over permutation matrices of the same order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular matrices are outside the comparison. The objective is nonnegative, and the formulation requires attainment only for the finite permutation minimum.",
+      "clause": "invertible-side-bound",
+      "conclusion": "The permutation minimum is bounded above by the rescaled invertible-matrix cost. Since the constant is positive, a pointwise bound is equivalent to the infimum comparison.",
+      "definitions": "A unit determinant characterizes invertibility over the complex field. The right side is the constant times the spectral norm of the inverse times the norm of the entrywise product.",
+      "dependencies": "Ordinary Mathlib matrix inverse is used at matrices with invertible determinant. The separate local definitions supply both norm factors.",
+      "hypotheses": "The comparison ranges over all invertible square complex matrices. The chosen constant is at least one and the given matrix has rank two.",
+      "nonvacuity": "The identity is invertible and gives a finite cost. With nonnegativity this makes the infimum of the invertible-matrix objective well defined.",
+      "quantifiers": "The same minimizing permutation is used for every invertible comparison matrix after the family constant and the rank-two matrix have been fixed.",
+      "scope_and_credit": "Equation One dot One on page two has this inequality direction. Page nine imposes rank two. The second conjectured bound uses a different product involving a transpose.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "594aecee04fe7aeb5c6dea1342a7b565eaa699699bdb1de2aec26b3becaa59d2",
+  "repository": "lean4human/L4H-20261212-024318-8918-RankTwoHadamardProductBound",
+  "reviewer_operation": "site-review-FhWPXO8tbiHtf0HYAI5cnbvWWT6dGfsrlQi2j-FSlfo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page one supplies the complex square matrix domain, entrywise product and rank-one norm calibration. Problem Two and Conjecture One point One on page two supply the inverse spectral factor, inequality direction, lower limit on the constant and its independence from matrix size and the given matrix. Page four identifies the spectral norm by the largest singular value. Page nine singles out rank exactly two for the first bound without the preceding structural restrictions. The frozen statement and target reproduce these requirements, with an explicit witness for the finite permutation minimum and a pointwise bound equivalent to the invertible-side infimum comparison. The paper states partial cases under narrower hypotheses.",
+  "source_digest": "5f8a11d95b234dce1b0ac1200a89df8af7399177bf750145b2e3e1b7dfad273d",
+  "target_id": "proposition"
+}
