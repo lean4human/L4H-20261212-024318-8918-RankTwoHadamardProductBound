@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\ge 1$, $N_n$ is a norm on $\\mathbb{C}^{n\\times n}$.",
+      "id": "norm-axioms",
+      "lean_fragment": "    (∀ (n : ℕ), 1 ≤ n →\n      (∀ A : Matrix (Fin n) (Fin n) ℂ,\n        0 ≤ N n A ∧ (N n A = 0 ↔ A = 0) ∧\n          (A.rank = 1 → N n A = spectralNorm n A)) ∧\n      (∀ A B : Matrix (Fin n) (Fin n) ℂ, N n (A + B) ≤ N n A + N n B) ∧\n      (∀ (z : ℂ) (A : Matrix (Fin n) (Fin n) ℂ), N n (z • A) = ‖z‖ * N n A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Unitary invariance means $N_n(UAV)=N_n(A)$ for every $A\\in\\mathbb{C}^{n\\times n}$ and all unitary matrices $U,V$ of order $n$.",
+      "id": "unitary-invariance",
+      "lean_fragment": "  let IsUnitary := fun (n : ℕ) (U : Matrix (Fin n) (Fin n) ℂ) =>\n    Uᴴ * U = 1\n  ∀ N : (n : ℕ) → Matrix (Fin n) (Fin n) ℂ → ℝ,\n    (∀ (n : ℕ), 1 ≤ n →\n      (∀ A : Matrix (Fin n) (Fin n) ℂ,\n        0 ≤ N n A ∧ (N n A = 0 ↔ A = 0) ∧\n          (A.rank = 1 → N n A = spectralNorm n A)) ∧\n      (∀ A B : Matrix (Fin n) (Fin n) ℂ, N n (A + B) ≤ N n A + N n B) ∧\n      (∀ (z : ℂ) (A : Matrix (Fin n) (Fin n) ℂ), N n (z • A) = ‖z‖ * N n A) ∧\n      (∀ U V A : Matrix (Fin n) (Fin n) ℂ,\n        IsUnitary n U → IsUnitary n V → N n (U * A * V) = N n A)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Normalization means $N_n(A)=\\lVert A\\rVert_2$ whenever $\\operatorname{rank}(A)=1$.",
+      "id": "rank-one-normalization",
+      "lean_fragment": "      (∀ A : Matrix (Fin n) (Fin n) ℂ,\n        0 ≤ N n A ∧ (N n A = 0 ↔ A = 0) ∧\n          (A.rank = 1 → N n A = spectralNorm n A)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spectral norm $\\lVert A\\rVert_2$ is the operator norm induced by the Euclidean vector norm.",
+      "id": "spectral-norm",
+      "lean_fragment": "  let spectralNorm := fun (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) =>\n    sSup {r : ℝ | ∃ x : Fin n → ℂ,\n      (∑ i, ‖x i‖ ^ 2) ≤ 1 ∧\n      r = Real.sqrt (∑ i : Fin n, ‖∑ j : Fin n, A i j * x j‖ ^ 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every normalized unitarily invariant norm family $(N_n)_{n\\ge 1}$, does there exist a real constant $c_1\\ge 1$, depending only on the norm family, such that for every integer $n\\ge 1$",
+      "id": "uniform-constant",
+      "lean_fragment": "  ∀ N : (n : ℕ) → Matrix (Fin n) (Fin n) ℂ → ℝ,\n    (∀ (n : ℕ), 1 ≤ n →\n      (∀ A : Matrix (Fin n) (Fin n) ℂ,\n        0 ≤ N n A ∧ (N n A = 0 ↔ A = 0) ∧\n          (A.rank = 1 → N n A = spectralNorm n A)) ∧\n      (∀ A B : Matrix (Fin n) (Fin n) ℂ, N n (A + B) ≤ N n A + N n B) ∧\n      (∀ (z : ℂ) (A : Matrix (Fin n) (Fin n) ℂ), N n (z • A) = ‖z‖ * N n A) ∧\n      (∀ U V A : Matrix (Fin n) (Fin n) ℂ,\n        IsUnitary n U → IsUnitary n V → N n (U * A * V) = N n A)) →\n    ∃ c : ℝ, 1 ≤ c ∧\n      ∀ (n : ℕ), 1 ≤ n → ∀ G : Matrix (Fin n) (Fin n) ℂ, G.rank = 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n\\ge 1$, every $G\\in\\mathbb{C}^{n\\times n}$ with $\\operatorname{rank}(G)=2$",
+      "id": "rank-two-domain",
+      "lean_fragment": "      ∀ (n : ℕ), 1 ≤ n → ∀ G : Matrix (Fin n) (Fin n) ℂ, G.rank = 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Hadamard product is entrywise, $(A\\circ B)_{ij}=A_{ij}B_{ij}$.",
+      "id": "hadamard-product",
+      "lean_fragment": "          let cost := fun (W : Matrix (Fin n) (Fin n) ℂ) =>\n            N n (fun i j => W i j * G i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathcal{P}_n$ is the set of permutation matrices of order $n$.",
+      "id": "permutation-minimum",
+      "lean_fragment": "        ∃ σ : Equiv.Perm (Fin n),\n          let cost := fun (W : Matrix (Fin n) (Fin n) ℂ) =>\n            N n (fun i j => W i j * G i j)\n          (∀ τ : Equiv.Perm (Fin n), cost (σ.permMatrix ℂ) ≤ cost (τ.permMatrix ℂ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\min_{P\\in\\mathcal{P}_n} N_n(P\\circ G)\n\\;\\le\\;\nc_1\\,\\lVert W^{-1}\\rVert_2\\,N_n(W\\circ G)?\n$$\nHere $\\mathcal{P}_n$ is the set of permutation matrices of order $n$. This bound for every invertible $W$ is equivalent to the comparison with the infimum over invertible matrices.",
+      "id": "invertible-side-bound",
+      "lean_fragment": "          (∀ W : Matrix (Fin n) (Fin n) ℂ, IsUnit W.det →\n            cost (σ.permMatrix ℂ) ≤ c * (spectralNorm n (W⁻¹) * cost W))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3dafbb7df1dfdeee55edd91750ad610108479ba0",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for one constant per normalized unitarily invariant norm family. It expresses the permutation minimum through a minimizing permutation and compares its cost against every invertible matrix.",
+      "credit": "Lei-Hong Zhang and Ren-Cang Li explicitly ask the rank-two question in Section Five. They credit Ren-Cang Li with the unrestricted question and its Frobenius norm case, and cite Romeo and Tilli for the rank-one bound.",
+      "motivation": "Rank-two matrices arise in eigenvalue perturbation theory. This question asks whether the permutation minimum can be controlled uniformly in size when the underlying complex matrix has rank two.",
+      "statement": "For every normalized unitarily invariant norm family $(N_n)_{n\\ge 1}$, does there exist a real constant $c_1\\ge 1$, depending only on the norm family, such that for every integer $n\\ge 1$, every $G\\in\\mathbb{C}^{n\\times n}$ with $\\operatorname{rank}(G)=2$, and every invertible $W\\in\\mathbb{C}^{n\\times n}$,\n$$\n\\min_{P\\in\\mathcal{P}_n} N_n(P\\circ G)\n\\;\\le\\;\nc_1\\,\\lVert W^{-1}\\rVert_2\\,N_n(W\\circ G)?\n$$\nHere $\\mathcal{P}_n$ is the set of permutation matrices of order $n$. This bound for every invertible $W$ is equivalent to the comparison with the infimum over invertible matrices.",
+      "title": "A uniform Hadamard product bound for rank-two matrices"
+    },
+    "zh": {
+      "contribution": "形式化命题要求每族归一化酉不变范数各有一个统一常数，以达到最小值的置换表示置换最小值，并逐一与所有可逆矩阵的目标值比较。",
+      "credit": "Lei-Hong Zhang 与 Ren-Cang Li 在第五节明确提出秩二子问。论文将无秩限制的原问题及弗罗贝尼乌斯范数情形归于 Ren-Cang Li，并引 Romeo 与 Tilli 的秩一界。",
+      "motivation": "特征值扰动理论会自然产生秩二矩阵。这项提问考察复秩二矩阵的置换最小值能否由一个与矩阵阶数无关的界控制。",
+      "statement": "对每族归一化的酉不变范数 $(N_n)_{n\\ge 1}$，是否存在仅依赖于该范数族的实常数 $c_1\\ge 1$，使得对每个整数 $n\\ge 1$、每个满足 $\\operatorname{rank}(G)=2$ 的 $G\\in\\mathbb{C}^{n\\times n}$ 以及每个可逆的 $W\\in\\mathbb{C}^{n\\times n}$，都有\n$$\n\\min_{P\\in\\mathcal{P}_n} N_n(P\\circ G)\n\\;\\le\\;\nc_1\\,\\lVert W^{-1}\\rVert_2\\,N_n(W\\circ G)?\n$$\n这里 $\\mathcal{P}_n$ 是所有 $n$ 阶置换矩阵的集合。对每个可逆矩阵 $W$ 要求此界，与用可逆矩阵一侧的下确界写出的比较式等价。",
+      "title": "秩二矩阵的阿达马积一致下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024318-8918-RankTwoHadamardProductBound",
+  "review_scope": {
+    "boundary_cases": "At size one the rank-two antecedent is empty. Size zero is excluded. The permutation minimum may have ties or be zero. Singular matrices are excluded from the invertible-side bound.",
+    "correspondence": {
+      "conclusion": "The permutation minimum lies below the product of the uniform constant, the spectral norm of the inverse and the family norm of the Hadamard product with the comparison matrix.",
+      "correspondence": "A finite nonempty permutation set admits a minimizer. The comparison against every invertible matrix gives the same bound as a comparison against the infimum, using positivity of the constant and a nonempty cost set bounded below.",
+      "definitions": "The source uses the complex field, the entrywise Hadamard product, normalized unitarily invariant norms, the Euclidean operator norm and permutation matrices. Each has its corresponding definition in the target.",
+      "hypotheses": "The family supplies a normalized unitarily invariant norm at every positive size. The given square complex matrix has rank exactly two and the comparison matrix is an arbitrary invertible matrix of the same size.",
+      "reviewer": "site-review-FhWPXO8tbiHtf0HYAI5cnbvWWT6dGfsrlQi2j-FSlfo",
+      "scope": "The proposition is the rank-two question for the first comparison. The paper separately asks a two-factor comparison for invertible matrices and a one-factor comparison restricted to unitary matrices.",
+      "source_statement": "Section Five on page nine explicitly asks whether Equation One dot One holds when the given matrix has rank exactly two. The unrestricted equation and its quantifier order are on page two."
+    },
+    "dependencies": "The target imports Mathlib. Matrix rank, complex matrix inverse, permutation matrices, finite sums and the real supremum supply the mathematical operations. No upstream theorem is invoked in the statement.",
+    "domains": "Every size is a positive integer. Matrices and vectors have complex entries, norms and the comparison constant are real, and permutation matrices act on the index type of the given size.",
+    "nonvacuity": "The Frobenius and spectral norm families satisfy the family hypotheses. A two-dimensional identity supplies a rank-two example. At every positive size the identity is both invertible and a permutation, making the two feasible sets nonempty.",
+    "preparer": "site-publication-3dafbb7df1dfdeee55edd91750ad610108479ba0",
+    "reviewer": "site-review-FhWPXO8tbiHtf0HYAI5cnbvWWT6dGfsrlQi2j-FSlfo",
+    "source_sha256": "5f8a11d95b234dce1b0ac1200a89df8af7399177bf750145b2e3e1b7dfad273d",
+    "target_digest": "3df958caad3293b498468cfd68cdc79c7fdec1485a3606e2a6acacb2db2a4c41"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lei-Hong Zhang",
+      "Ren-Cang Li"
+    ],
+    "locator": "Page nine, Section Five, the rank-two question for Equation One dot One.",
+    "path": "README.md",
+    "prior_credit": "Ren-Cang Li posed the unrestricted comparison in Spectral Variations and Hadamard Products in 1998. Zhang and Li credit his Frobenius norm equality at every rank in Equation One dot Six. In Section Five they credit Romeo and Tilli with the rank-one bound with constant one and ask the question for arbitrary complex matrices of rank exactly two.",
+    "revision": "3dafbb7df1dfdeee55edd91750ad610108479ba0",
+    "sha256": "5f8a11d95b234dce1b0ac1200a89df8af7399177bf750145b2e3e1b7dfad273d"
+  },
+  "source_digest": "5f8a11d95b234dce1b0ac1200a89df8af7399177bf750145b2e3e1b7dfad273d",
+  "sources": {
+    "README.md": {
+      "sha256": "5f8a11d95b234dce1b0ac1200a89df8af7399177bf750145b2e3e1b7dfad273d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\ndef wishpool_target_prop : Prop :=\n  let spectralNorm := fun (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) =>\n    sSup {r : ℝ | ∃ x : Fin n → ℂ,\n      (∑ i, ‖x i‖ ^ 2) ≤ 1 ∧\n      r = Real.sqrt (∑ i : Fin n, ‖∑ j : Fin n, A i j * x j‖ ^ 2)}\n  let IsUnitary := fun (n : ℕ) (U : Matrix (Fin n) (Fin n) ℂ) =>\n    Uᴴ * U = 1\n  ∀ N : (n : ℕ) → Matrix (Fin n) (Fin n) ℂ → ℝ,\n    (∀ (n : ℕ), 1 ≤ n →\n      (∀ A : Matrix (Fin n) (Fin n) ℂ,\n        0 ≤ N n A ∧ (N n A = 0 ↔ A = 0) ∧\n          (A.rank = 1 → N n A = spectralNorm n A)) ∧\n      (∀ A B : Matrix (Fin n) (Fin n) ℂ, N n (A + B) ≤ N n A + N n B) ∧\n      (∀ (z : ℂ) (A : Matrix (Fin n) (Fin n) ℂ), N n (z • A) = ‖z‖ * N n A) ∧\n      (∀ U V A : Matrix (Fin n) (Fin n) ℂ,\n        IsUnitary n U → IsUnitary n V → N n (U * A * V) = N n A)) →\n    ∃ c : ℝ, 1 ≤ c ∧\n      ∀ (n : ℕ), 1 ≤ n → ∀ G : Matrix (Fin n) (Fin n) ℂ, G.rank = 2 →\n        ∃ σ : Equiv.Perm (Fin n),\n          let cost := fun (W : Matrix (Fin n) (Fin n) ℂ) =>\n            N n (fun i j => W i j * G i j)\n          (∀ τ : Equiv.Perm (Fin n), cost (σ.permMatrix ℂ) ≤ cost (τ.permMatrix ℂ)) ∧\n          (∀ W : Matrix (Fin n) (Fin n) ℂ, IsUnit W.det →\n            cost (σ.permMatrix ℂ) ≤ c * (spectralNorm n (W⁻¹) * cost W))\n",
+    "state": "preparing",
+    "target_digest": "3df958caad3293b498468cfd68cdc79c7fdec1485a3606e2a6acacb2db2a4c41"
+  },
+  "target_id": "proposition"
+}
