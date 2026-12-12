@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024318-8918-RankTwoHadamardProductBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every normalized unitarily invariant norm family $(N_n)_{n\\ge 1}$, does there exist a real constant $c_1\\ge 1$, depending only on the norm family, such that for every integer $n\\ge 1$, every $G\\in\\mathbb{C}^{n\\times n}$ with $\\operatorname{rank}(G)=2$, and every invertible $W\\in\\mathbb{C}^{n\\times n}$,\n$$\n\\min_{P\\in\\mathcal{P}_n} N_n(P\\circ G)\n\\;\\le\\;\nc_1\\,\\lVert W^{-1}\\rVert_2\\,N_n(W\\circ G)?\n$$\nHere $\\mathcal{P}_n$ is the set of permutation matrices of order $n$. This bound for every invertible $W$ is equivalent to the comparison with the infimum over invertible matrices.",
+          "title": "A uniform Hadamard product bound for rank-two matrices",
+          "value": "The comparison would control the permutation minimum uniformly in matrix size for the rank-two setting that arises in eigenvalue perturbation theory."
+        },
+        "zh": {
+          "statement": "对每族归一化的酉不变范数 $(N_n)_{n\\ge 1}$，是否存在仅依赖于该范数族的实常数 $c_1\\ge 1$，使得对每个整数 $n\\ge 1$、每个满足 $\\operatorname{rank}(G)=2$ 的 $G\\in\\mathbb{C}^{n\\times n}$ 以及每个可逆的 $W\\in\\mathbb{C}^{n\\times n}$，都有\n$$\n\\min_{P\\in\\mathcal{P}_n} N_n(P\\circ G)\n\\;\\le\\;\nc_1\\,\\lVert W^{-1}\\rVert_2\\,N_n(W\\circ G)?\n$$\n这里 $\\mathcal{P}_n$ 是所有 $n$ 阶置换矩阵的集合。对每个可逆矩阵 $W$ 要求此界，与用可逆矩阵一侧的下确界写出的比较式等价。",
+          "title": "秩二矩阵的阿达马积一致下界",
+          "value": "该比较若成立，将给出与矩阵阶数无关的控制，适用于特征值扰动理论中出现的秩二矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lei-Hong Zhang",
+          "Ren-Cang Li"
+        ],
+        "locator": "Page nine, Section Five, the rank-two question for Equation One dot One.",
+        "path": "README.md",
+        "prior_credit": "Ren-Cang Li posed the unrestricted comparison in Spectral Variations and Hadamard Products in 1998. Zhang and Li credit his Frobenius norm equality at every rank in Equation One dot Six. In Section Five they credit Romeo and Tilli with the rank-one bound with constant one and ask the question for arbitrary complex matrices of rank exactly two.",
+        "revision": "3dafbb7df1dfdeee55edd91750ad610108479ba0",
+        "sha256": "5f8a11d95b234dce1b0ac1200a89df8af7399177bf750145b2e3e1b7dfad273d"
+      },
+      "state": "preparing",
+      "target_digest": "3df958caad3293b498468cfd68cdc79c7fdec1485a3606e2a6acacb2db2a4c41"
+    }
+  }
 }
