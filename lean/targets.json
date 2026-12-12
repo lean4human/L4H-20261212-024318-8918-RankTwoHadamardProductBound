@@ -24,6 +24,30 @@
           "value": "该比较若成立，将给出与矩阵阶数无关的控制，适用于特征值扰动理论中出现的秩二矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "At size one the rank-two antecedent is empty. Size zero is excluded. The permutation minimum may have ties or be zero. Singular matrices are excluded from the invertible-side bound.",
+        "correspondence": {
+          "conclusion": "The permutation minimum lies below the product of the uniform constant, the spectral norm of the inverse and the family norm of the Hadamard product with the comparison matrix.",
+          "correspondence": "A finite nonempty permutation set admits a minimizer. The comparison against every invertible matrix gives the same bound as a comparison against the infimum, using positivity of the constant and a nonempty cost set bounded below.",
+          "definitions": "The source uses the complex field, the entrywise Hadamard product, normalized unitarily invariant norms, the Euclidean operator norm and permutation matrices. Each has its corresponding definition in the target.",
+          "hypotheses": "The family supplies a normalized unitarily invariant norm at every positive size. The given square complex matrix has rank exactly two and the comparison matrix is an arbitrary invertible matrix of the same size.",
+          "reviewer": "site-review-FhWPXO8tbiHtf0HYAI5cnbvWWT6dGfsrlQi2j-FSlfo",
+          "scope": "The proposition is the rank-two question for the first comparison. The paper separately asks a two-factor comparison for invertible matrices and a one-factor comparison restricted to unitary matrices.",
+          "source_statement": "Section Five on page nine explicitly asks whether Equation One dot One holds when the given matrix has rank exactly two. The unrestricted equation and its quantifier order are on page two."
+        },
+        "dependencies": "The target imports Mathlib. Matrix rank, complex matrix inverse, permutation matrices, finite sums and the real supremum supply the mathematical operations. No upstream theorem is invoked in the statement.",
+        "domains": "Every size is a positive integer. Matrices and vectors have complex entries, norms and the comparison constant are real, and permutation matrices act on the index type of the given size.",
+        "evidence": {
+          "audit_sha256": "739114e4394f874313ec3b5a4aa3db6044ce59a4aa5aca093a41e55fca5c151a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "594aecee04fe7aeb5c6dea1342a7b565eaa699699bdb1de2aec26b3becaa59d2"
+        },
+        "nonvacuity": "The Frobenius and spectral norm families satisfy the family hypotheses. A two-dimensional identity supplies a rank-two example. At every positive size the identity is both invertible and a permutation, making the two feasible sets nonempty.",
+        "preparer": "site-publication-3dafbb7df1dfdeee55edd91750ad610108479ba0",
+        "reviewer": "site-review-FhWPXO8tbiHtf0HYAI5cnbvWWT6dGfsrlQi2j-FSlfo",
+        "source_sha256": "5f8a11d95b234dce1b0ac1200a89df8af7399177bf750145b2e3e1b7dfad273d",
+        "target_digest": "3df958caad3293b498468cfd68cdc79c7fdec1485a3606e2a6acacb2db2a4c41"
+      },
       "source": {
         "authors": [
           "Lei-Hong Zhang",
@@ -35,7 +59,7 @@
         "revision": "3dafbb7df1dfdeee55edd91750ad610108479ba0",
         "sha256": "5f8a11d95b234dce1b0ac1200a89df8af7399177bf750145b2e3e1b7dfad273d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3df958caad3293b498468cfd68cdc79c7fdec1485a3606e2a6acacb2db2a4c41"
     }
   }
